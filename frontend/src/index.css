@@ -1,0 +1,104 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-background: #f7f9fb;
+  --color-surface: #f7f9fb;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f0f4f7;
+  --color-surface-container: #e8eff3;
+  --color-surface-container-high: #e1e9ee;
+  --color-surface-container-highest: #d9e4ea;
+  --color-surface-variant: #d9e4ea;
+  --color-surface-dim: #cfdce3;
+  --color-primary: #3755c3;
+  --color-primary-dim: #2848b7;
+  --color-primary-container: #dde1ff;
+  --color-primary-fixed: #dde1ff;
+  --color-primary-fixed-dim: #cad2ff;
+  --color-secondary: #506076;
+  --color-secondary-container: #d3e4fe;
+  --color-tertiary: #006b62;
+  --color-tertiary-container: #91feef;
+  --color-outline: #717c82;
+  --color-outline-variant: #a9b4b9;
+  --color-error: #9f403d;
+  --color-error-container: #fe8983;
+  --color-on-background: #2a3439;
+  --color-on-surface: #2a3439;
+  --color-on-surface-variant: #566166;
+  --color-on-primary: #f8f7ff;
+  --color-on-primary-container: #2747b6;
+  --color-on-secondary-container: #435368;
+  --color-on-tertiary: #e2fff9;
+  --color-on-tertiary-container: #006259;
+  --color-on-error: #fff7f6;
+  --color-on-error-container: #752121;
+  --font-headline: "Manrope", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-label: "Inter", sans-serif;
+  --shadow-ambient: 0 12px 40px rgba(42, 52, 57, 0.06);
+}
+
+@layer base {
+  * {
+    @apply border-outline-variant/20;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-background text-on-surface font-body antialiased;
+    background-image:
+      radial-gradient(circle at top, rgba(221, 225, 255, 0.48), transparent 30%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(247, 249, 251, 0.96));
+  }
+
+  a {
+    @apply text-inherit no-underline;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  button {
+    @apply cursor-pointer;
+  }
+
+  #root {
+    @apply min-h-screen;
+  }
+}
+
+@utility tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility glass-panel {
+  backdrop-filter: blur(24px);
+  background-color: rgba(247, 249, 251, 0.72);
+}
+
+@layer components {
+  .page-shell {
+    @apply mx-auto flex min-h-screen w-full max-w-[1560px] flex-col px-4 sm:px-6 lg:px-10;
+  }
+
+  .surface-card {
+    @apply rounded-3xl bg-surface-container-lowest shadow-[var(--shadow-ambient)];
+  }
+
+  .surface-panel {
+    @apply rounded-3xl bg-surface-container-low p-6;
+  }
+
+  .field-shell {
+    @apply flex w-full rounded-2xl bg-surface-container-low px-4 py-3 text-sm text-on-surface outline-none transition focus-within:ring-4 focus-within:ring-primary/10;
+  }
+}

@@ -1,0 +1,5 @@
+export enum DayStatus {
+  INCOMPLETE = 'INCOMPLETE',
+  COMPLETE = 'COMPLETE',
+  EXCEEDED = 'EXCEEDED',
+}
